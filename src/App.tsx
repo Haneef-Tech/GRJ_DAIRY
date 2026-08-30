@@ -25,7 +25,6 @@ import {
   Save,
   Navigation,
   Phone,
-  Search,
   MapPinned,
   Crosshair,
 } from "lucide-react";
@@ -199,7 +198,7 @@ export default function App() {
   const [staffEmail, setStaffEmail] = useState("");
   const [staffPassword, setStaffPassword] = useState("");
   const [staffError, setStaffError] = useState("");
-  const [staffRole, setStaffRole] = useState<
+  const [, setStaffRole] = useState<
     "admin" | "delivery" | null
   >(null);
 
@@ -237,7 +236,7 @@ export default function App() {
     null
   );
 
-  const [locationMessage, setLocationMessage] = useState("");
+  const [, setLocationMessage] = useState("");
 
   const [areaMessage, setAreaMessage] = useState("");
   const [checkingArea, setCheckingArea] = useState(false);
@@ -2285,8 +2284,7 @@ export default function App() {
                         }
                         onChange={(event) =>
                           setNewRadius(
-                            event.target
-                              .value
+                            Number(event.target.value)
                           )
                         }
                         className="input"
@@ -2302,8 +2300,7 @@ export default function App() {
                         }
                         onChange={(event) =>
                           setNewMilkPrice(
-                            event.target
-                              .value
+                            Number(event.target.value)
                           )
                         }
                         className="input"
