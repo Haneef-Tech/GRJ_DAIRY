@@ -25,7 +25,6 @@ import {
   Save,
   Navigation,
   Phone,
-  Search,
   MapPinned,
   Crosshair,
 } from "lucide-react";
@@ -199,9 +198,7 @@ export default function App() {
   const [staffEmail, setStaffEmail] = useState("");
   const [staffPassword, setStaffPassword] = useState("");
   const [staffError, setStaffError] = useState("");
-  const [staffRole, setStaffRole] = useState<
-    "admin" | "delivery" | null
-  >(null);
+
 
   /* -------------------------------------------------------
      ORDERS
@@ -236,8 +233,6 @@ export default function App() {
   const [locationAccuracy, setLocationAccuracy] = useState<number | null>(
     null
   );
-
-  const [locationMessage, setLocationMessage] = useState("");
 
   const [areaMessage, setAreaMessage] = useState("");
   const [checkingArea, setCheckingArea] = useState(false);
@@ -934,9 +929,6 @@ export default function App() {
       }
 
       setLocationLoading(true);
-      setLocationMessage(
-        "Finding your exact location..."
-      );
 
       return new Promise(
         (resolve, reject) => {
@@ -964,12 +956,6 @@ export default function App() {
             setCustomerLat(lat);
             setCustomerLng(lng);
             setLocationAccuracy(accuracy);
-
-            setLocationMessage(
-              accuracy <= 50
-                ? "Accurate location found."
-                : "Location found. Accuracy may vary."
-            );
 
             const address =
               await reverseGeocode(
@@ -1518,8 +1504,6 @@ export default function App() {
         );
       }
 
-      setStaffRole(result.role);
-
       setAppMode(result.role);
 
       setStaffOpen(false);
@@ -1540,7 +1524,6 @@ export default function App() {
   };
 
   const staffLogout = () => {
-    setStaffRole(null);
     setAppMode("customer");
     setStaffEmail("");
     setStaffPassword("");
@@ -2285,8 +2268,7 @@ export default function App() {
                         }
                         onChange={(event) =>
                           setNewRadius(
-                            event.target
-                              .value
+                            Number(event.target.value)
                           )
                         }
                         className="input"
@@ -2302,8 +2284,7 @@ export default function App() {
                         }
                         onChange={(event) =>
                           setNewMilkPrice(
-                            event.target
-                              .value
+                            Number(event.target.value)
                           )
                         }
                         className="input"
